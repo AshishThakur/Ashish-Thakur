@@ -1,4 +1,4 @@
- const menuBtn = document.getElementById("menuBtn");
+const menuBtn = document.getElementById("menuBtn");
     const mobileMenu = document.getElementById("mobileMenu");
 
     menuBtn.addEventListener("click", () => {
@@ -95,6 +95,16 @@ document.addEventListener('keydown', function(e) {
       url: "https://syswareinfotechparttw.onrender.com/",
       image: "",
       tech: ["Node.js", "Express", "Vercel"],
+    },
+    {
+      title: "Jwellery Website",
+      type: "WordPress",
+      category: "WordPress Website",
+      description: "WordPress website with a clean, modern design and responsive layout.",
+      url: "https://hgdesign.kesug.com/",
+      embed: false,
+      image: "",
+      tech: ["WordPress", "Elementor", "JavaScript"],
     },
   ];
   // =================================================
