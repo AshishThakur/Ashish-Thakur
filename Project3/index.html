@@ -1,101 +1,174 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ashish Thakur — Designer & Developer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','system-ui','sans-serif'],display:['"Space Grotesk"','Inter','sans-serif']},colors:{bg:'#09090b'}}}}
+</script>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<div id="pre"><small>PORTFOLIO — 2026</small><span id="cnt">0</span></div>
-<div id="cur"></div>
-<div id="pv"></div>
+<body class="font-sans antialiased selection:bg-indigo-500/40">
+<div id="pre" class="fixed inset-0 z-[500] bg-bg grid place-items-center">
+  <div class="w-64"><div class="flex justify-between font-display text-sm text-zinc-500 mb-3"><span>Loading portfolio</span><span id="cnt">0</span></div><div class="h-px bg-zinc-800"><div id="bar" class="h-px bg-gradient-to-r from-indigo-400 to-cyan-300 w-0"></div></div></div>
+</div>
+<div id="pg" class="fixed top-0 inset-x-0 h-[3px] z-[200] bg-gradient-to-r from-indigo-400 via-violet-400 to-cyan-300"></div>
+<div id="cur" class="fixed left-0 top-0 w-3 h-3 -m-1.5 rounded-full bg-white mix-blend-difference pointer-events-none z-[450]"></div>
 
-<header id="hd">
-  <div class="wrap nav">
-    <a href="#home" class="logo">Ashish<i>.</i></a>
-    <nav><a href="#services">Services</a><a href="#about">About</a><a href="#projects">Work</a><a href="#contact">Contact</a></nav>
-    <a href="#contact" class="pill mag">Let's talk</a>
-    <button id="mb">Menu</button>
+<!-- NAV -->
+<header class="fixed inset-x-0 z-50 flex justify-center px-4" style="top:calc(env(safe-area-inset-top,0px) + 16px)">
+  <div class="relative w-full max-w-3xl">
+    <div class="flex items-center justify-between rounded-2xl border border-white/10 bg-zinc-900/70 backdrop-blur-xl pl-5 pr-2 py-2 shadow-2xl shadow-black/40">
+      <a href="#home" class="font-display font-bold text-lg tracking-tight">ashish<span class="text-indigo-400">.</span></a>
+      <nav class="hidden md:flex items-center gap-7 text-sm text-zinc-400">
+        <a class="hover:text-white transition" href="#services">Services</a><a class="hover:text-white transition" href="#about">About</a><a class="hover:text-white transition" href="#projects">Work</a><a class="hover:text-white transition" href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="btn f sm mag hidden md:inline-flex">Let’s talk</a>
+      <button id="mb" class="btn sm md:hidden">Menu</button>
+    </div>
+    <div id="mm" class="hidden mt-2 rounded-2xl border border-white/10 bg-zinc-900/95 backdrop-blur-xl p-3 md:hidden">
+      <a class="block px-4 py-3 rounded-lg hover:bg-white/5" href="#services">Services</a><a class="block px-4 py-3 rounded-lg hover:bg-white/5" href="#about">About</a><a class="block px-4 py-3 rounded-lg hover:bg-white/5" href="#projects">Work</a><a class="block px-4 py-3 rounded-lg hover:bg-white/5" href="#contact">Contact</a>
+    </div>
   </div>
 </header>
-<div id="mm"><a href="#services">Services</a><a href="#about">About</a><a href="#projects">Work</a><a href="#contact">Contact</a></div>
 
 <main>
-<section id="home" class="hero">
-  <div class="wrap">
-    <span class="lbl hi">UI/UX Designer &amp; Frontend Developer — Kullu, India</span>
-    <h1><span class="ln"><span>Ashish</span></span><span class="ln"><span><em>Thakur</em></span></span></h1>
-    <div class="hrow hi">
-      <p>I design and build digital products people love to use — fast, clean and accessible. Crafted with care, one pixel at a time.</p>
-      <div class="av"><b></b>Available for new projects</div>
-      <a href="#projects" class="pill f mag">See my work ↓</a>
-    </div>
-  </div>
-</section>
+<!-- HERO -->
+<section id="home" class="relative min-h-screen flex items-center overflow-hidden pt-32 pb-20">
+  <img src="images/358.jpg" alt="" class="absolute inset-0 h-full w-full object-cover opacity-20" onerror="this.remove()">
+  <div class="grid-bg absolute inset-0"></div>
+  <div class="aur absolute -top-40 left-1/2 -translate-x-1/2 w-[800px] h-[500px] rounded-full bg-indigo-600/30 blur-[120px]"></div>
+  <div class="aur2 absolute top-40 right-0 w-[400px] h-[400px] rounded-full bg-cyan-500/20 blur-[120px]"></div>
 
-<div class="mq"><div id="mq"></div></div>
-
-<section id="services">
-  <div class="wrap">
-    <span class="lbl rv">What I do</span>
-    <h2 class="serif rv" style="font-size:clamp(40px,6vw,88px);margin:24px 0 60px;line-height:1">Services, <em>crafted</em><br>with intent.</h2>
-    <div>
-      <div class="sv rv"><span class="n">01</span><h3>UI/UX Design</h3><div><p>From wireframes to polished Figma prototypes. Intuitive, visually compelling interfaces that convert visitors into users.</p><ul><li>Wireframes</li><li>Prototypes</li><li>Design systems</li></ul></div></div>
-      <div class="sv rv"><span class="n">02</span><h3>Frontend Development</h3><div><p>Production-grade code. Pixel-perfect, fully responsive, SEO-friendly and blazing fast — no bloat.</p><ul><li>HTML/CSS/JS</li><li>React</li><li>Tailwind</li></ul></div></div>
-      <div class="sv rv"><span class="n">03</span><h3>Landing Pages</h3><div><p>High-converting pages for businesses, apps and personal brands that communicate value from the first scroll.</p><ul><li>WordPress</li><li>Node.js</li><li>Animation</li></ul></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="about" style="background:var(--bg2)">
-  <div class="wrap">
-    <span class="lbl rv">About</span>
-    <p class="big" id="big">I'm Ashish, a freelance web designer and frontend developer rooted in Kullu. I believe great interfaces are invisible — they get out of the way. My work is fast, accessible and built to last.</p>
-    <div class="stats">
-      <div><b data-n="7" data-s="+">0</b><span>Live projects</span></div>
-      <div><b data-n="6" data-s="">0</b><span>Technologies</span></div>
-      <div><b data-n="100" data-s="%">0</b><span>Responsive</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="projects">
-  <div class="wrap">
-    <span class="lbl rv">Selected work</span>
-    <h2 class="serif rv" style="font-size:clamp(40px,6vw,88px);margin:24px 0 0;line-height:1">Projects that <em>speak</em><br>for themselves.</h2>
-    <div class="fl" id="fl"></div>
-    <div id="pl"></div>
-  </div>
-</section>
-
-<section id="contact" style="background:var(--bg2)">
-  <div class="wrap ct">
-    <span class="lbl rv">Contact</span>
-    <h2 class="serif rv">Let's create<br><em>together.</em></h2>
-    <div class="cg">
-      <div class="rv">
-        <a href="mailto:at0748307@gmail.com" class="mail">at0748307@gmail.com</a>
-        <ul>
-          <li><a href="https://www.instagram.com/ashishthakur163/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
-          <li><a href="https://www.facebook.com/mee.ashish.3" target="_blank" rel="noopener noreferrer">Facebook ↗</a></li>
-        </ul>
+  <div class="relative mx-auto grid max-w-6xl items-center gap-14 px-6 lg:grid-cols-2">
+    <!-- Left: text -->
+    <div class="text-center lg:text-left">
+      <div class="hi inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs text-zinc-300 backdrop-blur">
+        <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span></span>
+        Available for new projects · Kullu, India
       </div>
-      <form action="https://api.web3forms.com/submit" method="POST" class="rv">
+      <h1 class="font-display font-bold tracking-tight leading-[1.02] text-5xl sm:text-6xl xl:text-7xl mt-8">
+        <span class="block overflow-hidden pb-2"><span class="hl block">I design &amp; build</span></span>
+        <span class="block overflow-hidden pb-3"><span class="hl block bg-gradient-to-r from-indigo-300 via-violet-300 to-cyan-300 bg-clip-text text-transparent">digital products</span></span>
+        <span class="block overflow-hidden pb-2"><span class="hl block text-zinc-500">people love.</span></span>
+      </h1>
+      <p class="hi mx-auto lg:mx-0 mt-8 max-w-xl text-lg text-zinc-400">Hi, I’m Ashish — a UI/UX designer and frontend developer crafting fast, clean and accessible websites, one pixel at a time.</p>
+      <div class="hi mt-10 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
+        <a href="#projects" class="btn f mag">See my work ↓</a>
+        <a href="#contact" class="btn mag">Get in touch</a>
+      </div>
+    </div>
+
+    <!-- Right: ak.png banner -->
+    <div class="hi relative mx-auto w-full max-w-md">
+      <div class="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-tr from-indigo-500/40 to-cyan-400/30 blur-2xl"></div>
+      <img src="images/ak.png" alt="Ashish Thakur" class="relative aspect-[4/5] w-full rounded-[2rem] border border-white/15 object-cover shadow-2xl" onerror="this.remove()">
+      <div class="absolute -bottom-5 -left-3 flex items-center gap-3 rounded-2xl border border-white/10 bg-zinc-900/80 px-4 py-3 backdrop-blur-xl md:-left-8">
+        <span class="font-display text-2xl font-bold text-indigo-300">7+</span><span class="text-xs leading-tight text-zinc-400">Live<br>projects</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="border-y border-white/10 bg-zinc-950 py-5 overflow-hidden mq whitespace-nowrap">
+  <div id="mq" class="inline-flex gap-12 pr-12 font-display text-2xl md:text-3xl font-semibold text-zinc-600"></div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="mx-auto max-w-6xl px-6 py-28">
+  <p class="rv text-sm font-medium text-indigo-400">What I do</p>
+  <h2 class="rv font-display font-bold tracking-tight text-4xl md:text-6xl mt-3 mb-14">Services built <span class="text-zinc-500">to convert.</span></h2>
+  <div class="grid gap-5 md:grid-cols-3">
+    <div class="rv spot rounded-3xl border border-white/10 bg-zinc-900/50 p-8 hover:border-indigo-400/40 transition">
+      <div class="grid h-12 w-12 place-items-center rounded-xl bg-indigo-500/15 text-xl text-indigo-300">✦</div>
+      <h3 class="font-display text-2xl font-semibold mt-6">UI/UX Design</h3>
+      <p class="mt-3 text-zinc-400">From wireframes to polished Figma prototypes. Intuitive, visually compelling interfaces that convert visitors into users.</p>
+      <ul class="mt-6 flex flex-wrap gap-2 text-xs"><li class="chip">Wireframes</li><li class="chip">Prototypes</li><li class="chip">Design systems</li></ul>
+    </div>
+    <div class="rv spot rounded-3xl border border-white/10 bg-zinc-900/50 p-8 hover:border-violet-400/40 transition">
+      <div class="grid h-12 w-12 place-items-center rounded-xl bg-violet-500/15 text-xl text-violet-300">‹/›</div>
+      <h3 class="font-display text-2xl font-semibold mt-6">Frontend Development</h3>
+      <p class="mt-3 text-zinc-400">Production-grade code. Pixel-perfect, fully responsive, SEO-friendly and blazing fast — no bloat.</p>
+      <ul class="mt-6 flex flex-wrap gap-2 text-xs"><li class="chip">HTML/CSS/JS</li><li class="chip">React</li><li class="chip">Tailwind</li></ul>
+    </div>
+    <div class="rv spot rounded-3xl border border-white/10 bg-zinc-900/50 p-8 hover:border-cyan-400/40 transition">
+      <div class="grid h-12 w-12 place-items-center rounded-xl bg-cyan-500/15 text-xl text-cyan-300">◎</div>
+      <h3 class="font-display text-2xl font-semibold mt-6">Landing Pages &amp; Stores</h3>
+      <p class="mt-3 text-zinc-400">High-converting pages and online stores that communicate value from the first scroll.</p>
+      <ul class="mt-6 flex flex-wrap gap-2 text-xs"><li class="chip">WordPress</li><li class="chip !border-emerald-400/50 !text-emerald-300 !bg-emerald-400/10">Shopify</li><li class="chip">Node.js</li><li class="chip">Animation</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="mx-auto max-w-6xl px-6 pb-28">
+  <div class="grid gap-5 lg:grid-cols-5">
+    <!-- Left: big photo -->
+    <div class="rv relative overflow-hidden rounded-3xl border border-white/10 bg-zinc-900/50 lg:col-span-2">
+      <img src="images/ak.png" alt="Ashish Thakur" class="h-full min-h-[380px] w-full object-cover" onerror="this.remove()">
+      <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-6">
+        <p class="font-display text-xl font-semibold">Ashish Thakur</p>
+        <p class="text-sm text-zinc-300">UI/UX Designer &amp; Frontend Developer</p>
+      </div>
+    </div>
+
+    <!-- Right: text + stats -->
+    <div class="rv spot flex flex-col justify-between rounded-3xl border border-white/10 bg-zinc-900/50 p-8 md:p-12 lg:col-span-3">
+      <div>
+        <p class="text-sm font-medium text-indigo-400">About</p>
+        <p id="big" class="font-display text-2xl md:text-4xl font-medium leading-snug tracking-tight mt-4">I’m Ashish, a freelance web designer and frontend developer rooted in Kullu. I believe great interfaces are invisible — they get out of the way. My work is fast, accessible and built to last.</p>
+      </div>
+      <div class="mt-10 grid grid-cols-3 gap-4 border-t border-white/10 pt-8">
+        <div><b class="font-display text-4xl md:text-5xl bg-gradient-to-r from-indigo-300 to-cyan-300 bg-clip-text text-transparent" data-n="7" data-s="+">0</b><p class="mt-1 text-xs md:text-sm text-zinc-500">Live projects</p></div>
+        <div><b class="font-display text-4xl md:text-5xl bg-gradient-to-r from-indigo-300 to-cyan-300 bg-clip-text text-transparent" data-n="7" data-s="">0</b><p class="mt-1 text-xs md:text-sm text-zinc-500">Technologies</p></div>
+        <div><b class="font-display text-4xl md:text-5xl bg-gradient-to-r from-indigo-300 to-cyan-300 bg-clip-text text-transparent" data-n="100" data-s="%">0</b><p class="mt-1 text-xs md:text-sm text-zinc-500">Responsive</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="mx-auto max-w-6xl px-6 pb-28">
+  <p class="rv text-sm font-medium text-indigo-400">Selected work</p>
+  <h2 class="rv font-display font-bold tracking-tight text-4xl md:text-6xl mt-3 mb-10">Projects that <span class="text-zinc-500">speak for themselves.</span></h2>
+  <div id="fl" class="mb-10 flex flex-wrap gap-3"></div>
+  <div id="pl" class="grid gap-6 md:grid-cols-2"></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="mx-auto max-w-6xl px-6 pb-24">
+  <div class="rv relative overflow-hidden rounded-[2rem] border border-white/10 bg-zinc-900/60 p-8 md:p-14">
+    <div class="absolute -top-32 -right-32 h-80 w-80 rounded-full bg-indigo-600/30 blur-[100px]"></div>
+    <div class="relative grid gap-12 md:grid-cols-2">
+      <div>
+        <p class="text-sm font-medium text-indigo-400">Contact</p>
+        <h2 class="font-display font-bold tracking-tight text-4xl md:text-6xl mt-3">Let’s create <span class="bg-gradient-to-r from-indigo-300 to-cyan-300 bg-clip-text text-transparent">together.</span></h2>
+        <a href="mailto:at0748307@gmail.com" class="mt-8 inline-block font-display text-xl md:text-2xl text-white border-b border-indigo-400 pb-1 hover:text-indigo-300 transition">at0748307@gmail.com</a>
+        <div class="mt-6 flex gap-3">
+          <a href="https://www.instagram.com/ashishthakur163/" target="_blank" rel="noopener noreferrer" class="btn sm">Instagram ↗</a>
+          <a href="https://www.facebook.com/mee.ashish.3" target="_blank" rel="noopener noreferrer" class="btn sm">Facebook ↗</a>
+        </div>
+      </div>
+      <form action="https://api.web3forms.com/submit" method="POST" class="grid gap-5">
         <input type="hidden" name="access_key" value="26ad1dca-01cd-4e5f-9cbb-be5a9339563a">
-        <div class="r2"><label>Name<input name="name" required></label><label>Email<input type="email" name="email" required></label></div>
-        <label>Subject<input name="subject" required></label>
-        <label>Message<textarea name="message" rows="3" required></textarea></label>
-        <div><button class="pill f mag" type="submit">Send message →</button></div>
+        <div class="grid gap-5 sm:grid-cols-2"><label class="lb">Name<input class="inp" name="name" required></label><label class="lb">Email<input class="inp" type="email" name="email" required></label></div>
+        <label class="lb">Subject<input class="inp" name="subject" required></label>
+        <label class="lb">Message<textarea class="inp resize-none" name="message" rows="3" required></textarea></label>
+        <div><button class="btn f mag" type="submit">Send message →</button></div>
       </form>
     </div>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Ashish Thakur</span><span>Designed &amp; developed by Ashish Thakur</span></div></footer>
+<footer class="border-t border-white/10 py-8 text-sm text-zinc-500">
+  <div class="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 px-6"><span>© 2026 Ashish Thakur</span><span>Designed &amp; developed by Ashish Thakur</span></div>
+</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
