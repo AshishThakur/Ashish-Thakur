@@ -5,170 +5,192 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ashish Thakur — Designer & Developer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script>
-tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','system-ui','sans-serif'],display:['"Space Grotesk"','Inter','sans-serif']},colors:{bg:'#09090b'}}}}
+tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','system-ui','sans-serif'],display:['"Bricolage Grotesque"','Inter','sans-serif']},colors:{brand:'#e11d2e',ink:'#0a0a0a'}}}}
 </script>
 <link rel="stylesheet" href="style.css">
 </head>
-<body class="font-sans antialiased selection:bg-indigo-500/40">
-<div id="pre" class="fixed inset-0 z-[500] bg-bg grid place-items-center">
-  <div class="w-64"><div class="flex justify-between font-display text-sm text-zinc-500 mb-3"><span>Loading portfolio</span><span id="cnt">0</span></div><div class="h-px bg-zinc-800"><div id="bar" class="h-px bg-gradient-to-r from-indigo-400 to-cyan-300 w-0"></div></div></div>
-</div>
-<div id="pg" class="fixed top-0 inset-x-0 h-[3px] z-[200] bg-gradient-to-r from-indigo-400 via-violet-400 to-cyan-300"></div>
-<div id="cur" class="fixed left-0 top-0 w-3 h-3 -m-1.5 rounded-full bg-white mix-blend-difference pointer-events-none z-[450]"></div>
+<body class="noise font-sans antialiased selection:bg-brand selection:text-white">
 
-<!-- NAV -->
-<header class="fixed inset-x-0 z-50 flex justify-center px-4" style="top:calc(env(safe-area-inset-top,0px) + 16px)">
-  <div class="relative w-full max-w-3xl">
-    <div class="flex items-center justify-between rounded-2xl border border-white/10 bg-zinc-900/70 backdrop-blur-xl pl-5 pr-2 py-2 shadow-2xl shadow-black/40">
-      <a href="#home" class="font-display font-bold text-lg tracking-tight">ashish<span class="text-indigo-400">.</span></a>
-      <nav class="hidden md:flex items-center gap-7 text-sm text-zinc-400">
-        <a class="hover:text-white transition" href="#services">Services</a><a class="hover:text-white transition" href="#about">About</a><a class="hover:text-white transition" href="#projects">Work</a><a class="hover:text-white transition" href="#contact">Contact</a>
-      </nav>
-      <a href="#contact" class="btn f sm mag hidden md:inline-flex">Let’s talk</a>
-      <button id="mb" class="btn sm md:hidden">Menu</button>
-    </div>
-    <div id="mm" class="hidden mt-2 rounded-2xl border border-white/10 bg-zinc-900/95 backdrop-blur-xl p-3 md:hidden">
-      <a class="block px-4 py-3 rounded-lg hover:bg-white/5" href="#services">Services</a><a class="block px-4 py-3 rounded-lg hover:bg-white/5" href="#about">About</a><a class="block px-4 py-3 rounded-lg hover:bg-white/5" href="#projects">Work</a><a class="block px-4 py-3 rounded-lg hover:bg-white/5" href="#contact">Contact</a>
-    </div>
+<div id="pre" class="fixed inset-0 z-[500] flex items-end justify-between bg-ink p-8">
+  <span class="self-start text-xs tracking-[.3em] text-zinc-500">PORTFOLIO — 2026</span>
+  <span class="font-display font-extrabold leading-none text-brand" style="font-size:clamp(90px,22vw,260px)"><span id="cnt">0</span></span>
+</div>
+<div id="pg" class="fixed inset-x-0 top-0 z-[200] h-[3px] bg-brand"></div>
+<div id="cur" class="pointer-events-none fixed left-0 top-0 z-[450] -m-1.5 h-3 w-3 rounded-full bg-white mix-blend-difference"></div>
+
+<!-- HEADER -->
+<header id="hd" class="fixed inset-x-0 top-0 z-50 transition-all duration-500" style="padding-top:env(safe-area-inset-top,0px)">
+  <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
+    <a href="#home" class="flex items-center gap-3">
+      <span class="grid h-10 w-10 place-items-center rounded-lg bg-brand font-display text-lg font-extrabold">A</span>
+      <span class="hidden font-display text-lg font-bold leading-none sm:block">Ashish Thakur<small class="mt-1 block font-sans text-[10px] font-medium uppercase tracking-[.2em] text-zinc-500">Design &amp; Code</small></span>
+    </a>
+    <nav class="hidden items-center gap-1 rounded-full border border-white/10 bg-white/5 p-1.5 backdrop-blur-xl md:flex">
+      <a href="#services" class="nv">Services</a><a href="#about" class="nv">About</a><a href="#projects" class="nv">Work</a><a href="#contact" class="nv">Contact</a>
+    </nav>
+    <a href="#contact" class="btn r sm mag hidden md:inline-flex">Let’s talk ↗</a>
+    <button id="mb" class="btn sm md:hidden">Menu</button>
+  </div>
+  <div id="mm" class="hidden border-t border-white/10 bg-ink/95 px-6 py-4 backdrop-blur-xl md:hidden">
+    <a class="block py-3 font-display text-3xl font-bold" href="#services">Services</a><a class="block py-3 font-display text-3xl font-bold" href="#about">About</a><a class="block py-3 font-display text-3xl font-bold" href="#projects">Work</a><a class="block py-3 font-display text-3xl font-bold text-brand" href="#contact">Contact</a>
   </div>
 </header>
 
 <main>
 <!-- HERO -->
-<section id="home" class="relative min-h-screen flex items-center overflow-hidden pt-32 pb-20">
-  <img src="images/358.jpg" alt="" class="absolute inset-0 h-full w-full object-cover opacity-20" onerror="this.remove()">
-  <div class="grid-bg absolute inset-0"></div>
-  <div class="aur absolute -top-40 left-1/2 -translate-x-1/2 w-[800px] h-[500px] rounded-full bg-indigo-600/30 blur-[120px]"></div>
-  <div class="aur2 absolute top-40 right-0 w-[400px] h-[400px] rounded-full bg-cyan-500/20 blur-[120px]"></div>
-
-  <div class="relative mx-auto grid max-w-6xl items-center gap-14 px-6 lg:grid-cols-2">
-    <!-- Left: text -->
-    <div class="text-center lg:text-left">
-      <div class="hi inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs text-zinc-300 backdrop-blur">
-        <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span></span>
-        Available for new projects · Kullu, India
+<section id="home" class="relative flex min-h-screen items-center overflow-hidden pb-24 pt-32">
+  <img src="images/358.jpg" alt="" class="absolute inset-0 h-full w-full object-cover opacity-10" onerror="this.remove()">
+  <div class="orb absolute -left-40 top-1/3 h-[500px] w-[500px] rounded-full bg-brand/25 blur-[140px]"></div>
+  <div class="relative mx-auto grid w-full max-w-7xl items-center gap-16 px-6 lg:grid-cols-12">
+    <div class="lg:col-span-7">
+      <div class="hi inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[.25em] text-zinc-400">
+        <span class="h-2 w-2 animate-pulse rounded-full bg-brand"></span>Available for work — Kullu, India
       </div>
-      <h1 class="font-display font-bold tracking-tight leading-[1.02] text-5xl sm:text-6xl xl:text-7xl mt-8">
-        <span class="block overflow-hidden pb-2"><span class="hl block">I design &amp; build</span></span>
-        <span class="block overflow-hidden pb-3"><span class="hl block bg-gradient-to-r from-indigo-300 via-violet-300 to-cyan-300 bg-clip-text text-transparent">digital products</span></span>
-        <span class="block overflow-hidden pb-2"><span class="hl block text-zinc-500">people love.</span></span>
+      <h1 class="mt-6 font-display font-extrabold uppercase leading-[.88] tracking-tighter" style="font-size:clamp(64px,12.5vw,190px)">
+        <span class="block overflow-hidden pb-[.06em]"><span class="sp block">Ashish</span></span>
+        <span class="block overflow-hidden pb-[.06em]"><span class="sp out block">Thakur<span class="text-brand" style="-webkit-text-stroke:0">.</span></span></span>
       </h1>
-      <p class="hi mx-auto lg:mx-0 mt-8 max-w-xl text-lg text-zinc-400">Hi, I’m Ashish — a UI/UX designer and frontend developer crafting fast, clean and accessible websites, one pixel at a time.</p>
-      <div class="hi mt-10 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
-        <a href="#projects" class="btn f mag">See my work ↓</a>
+      <p class="hi mt-8 font-display text-xl font-bold md:text-2xl">UI/UX Designer <span class="text-brand">&amp;</span> Frontend Developer</p>
+      <p class="hi mt-4 max-w-lg text-zinc-400">I design and build digital products people love to use — fast, clean and accessible. Crafted with care, one pixel at a time.</p>
+      <div class="hi mt-10 flex flex-wrap gap-4">
+        <a href="#projects" class="btn r mag">See my work ↓</a>
         <a href="#contact" class="btn mag">Get in touch</a>
       </div>
     </div>
-
-    <!-- Right: ak.png banner -->
-    <div class="hi relative mx-auto w-full max-w-md">
-      <div class="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-tr from-indigo-500/40 to-cyan-400/30 blur-2xl"></div>
-      <img src="images/ak.png" alt="Ashish Thakur" class="relative aspect-[4/5] w-full rounded-[2rem] border border-white/15 object-cover shadow-2xl" onerror="this.remove()">
-      <div class="absolute -bottom-5 -left-3 flex items-center gap-3 rounded-2xl border border-white/10 bg-zinc-900/80 px-4 py-3 backdrop-blur-xl md:-left-8">
-        <span class="font-display text-2xl font-bold text-indigo-300">7+</span><span class="text-xs leading-tight text-zinc-400">Live<br>projects</span>
+    <!-- ak.png banner -->
+    <div id="phw" class="hi relative mx-auto w-full max-w-md lg:col-span-5">
+      <div class="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] border-2 border-brand"></div>
+      <div id="ph" class="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/15 bg-zinc-900">
+        <div class="absolute inset-0 grid place-items-center font-display text-[9rem] font-extrabold text-white/5">AT</div>
+        <img src="images/ak.png" alt="Ashish Thakur" class="absolute inset-0 h-full w-full scale-110 object-cover" onerror="this.remove()">
+        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-6 pt-20"><p class="font-display text-xl font-bold">Ashish Thakur</p><p class="text-xs uppercase tracking-[.2em] text-zinc-400">Freelance · 2026</p></div>
+      </div>
+      <div id="bdg" class="absolute -right-4 -top-6 grid h-28 w-28 place-items-center rounded-full bg-brand md:-right-8">
+        <svg viewBox="0 0 120 120" class="absolute inset-0 h-full w-full" id="bd"><defs><path id="cp" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text fill="#fff" font-size="11" font-weight="700" letter-spacing="2.6"><textPath href="#cp">AVAILABLE • FOR WORK • HIRE ME •</textPath></text></svg>
+        <span class="text-2xl">↗</span>
       </div>
     </div>
   </div>
 </section>
 
 <!-- MARQUEE -->
-<div class="border-y border-white/10 bg-zinc-950 py-5 overflow-hidden mq whitespace-nowrap">
-  <div id="mq" class="inline-flex gap-12 pr-12 font-display text-2xl md:text-3xl font-semibold text-zinc-600"></div>
+<div class="mq overflow-hidden whitespace-nowrap border-y border-black bg-brand py-4">
+  <div id="mq" class="inline-flex gap-10 pr-10 font-display text-3xl font-extrabold uppercase tracking-tight md:text-5xl"></div>
 </div>
 
 <!-- SERVICES -->
-<section id="services" class="mx-auto max-w-6xl px-6 py-28">
-  <p class="rv text-sm font-medium text-indigo-400">What I do</p>
-  <h2 class="rv font-display font-bold tracking-tight text-4xl md:text-6xl mt-3 mb-14">Services built <span class="text-zinc-500">to convert.</span></h2>
-  <div class="grid gap-5 md:grid-cols-3">
-    <div class="rv spot rounded-3xl border border-white/10 bg-zinc-900/50 p-8 hover:border-indigo-400/40 transition">
-      <div class="grid h-12 w-12 place-items-center rounded-xl bg-indigo-500/15 text-xl text-indigo-300">✦</div>
-      <h3 class="font-display text-2xl font-semibold mt-6">UI/UX Design</h3>
-      <p class="mt-3 text-zinc-400">From wireframes to polished Figma prototypes. Intuitive, visually compelling interfaces that convert visitors into users.</p>
-      <ul class="mt-6 flex flex-wrap gap-2 text-xs"><li class="chip">Wireframes</li><li class="chip">Prototypes</li><li class="chip">Design systems</li></ul>
+<section id="services" class="mx-auto max-w-7xl px-6 py-28">
+  <div class="mb-14 grid items-end gap-8 lg:grid-cols-12">
+    <div class="lg:col-span-8">
+      <p class="rv text-xs font-semibold uppercase tracking-[.3em] text-brand">( What I do )</p>
+      <h2 class="rv mt-4 font-display font-extrabold leading-[.95] tracking-tighter" style="font-size:clamp(44px,7vw,104px)">Services built<br><span class="text-zinc-600">to convert.</span></h2>
     </div>
-    <div class="rv spot rounded-3xl border border-white/10 bg-zinc-900/50 p-8 hover:border-violet-400/40 transition">
-      <div class="grid h-12 w-12 place-items-center rounded-xl bg-violet-500/15 text-xl text-violet-300">‹/›</div>
-      <h3 class="font-display text-2xl font-semibold mt-6">Frontend Development</h3>
-      <p class="mt-3 text-zinc-400">Production-grade code. Pixel-perfect, fully responsive, SEO-friendly and blazing fast — no bloat.</p>
-      <ul class="mt-6 flex flex-wrap gap-2 text-xs"><li class="chip">HTML/CSS/JS</li><li class="chip">React</li><li class="chip">Tailwind</li></ul>
+    <div class="rv lg:col-span-4">
+      <p class="text-zinc-400">Design se launch tak — ek hi jagah. Clean interface, fast code aur ek aisi site jo aapke business ko grow kare.</p>
+      <a href="#contact" class="btn mag mt-6">Start a project →</a>
     </div>
-    <div class="rv spot rounded-3xl border border-white/10 bg-zinc-900/50 p-8 hover:border-cyan-400/40 transition">
-      <div class="grid h-12 w-12 place-items-center rounded-xl bg-cyan-500/15 text-xl text-cyan-300">◎</div>
-      <h3 class="font-display text-2xl font-semibold mt-6">Landing Pages &amp; Stores</h3>
-      <p class="mt-3 text-zinc-400">High-converting pages and online stores that communicate value from the first scroll.</p>
-      <ul class="mt-6 flex flex-wrap gap-2 text-xs"><li class="chip">WordPress</li><li class="chip !border-emerald-400/50 !text-emerald-300 !bg-emerald-400/10">Shopify</li><li class="chip">Node.js</li><li class="chip">Animation</li></ul>
-    </div>
+  </div>
+
+  <div id="svg" class="grid gap-6 md:grid-cols-3">
+    <!-- 01 -->
+    <article class="svc">
+      <span class="bn">01</span>
+      <div class="ic"><svg viewBox="0 0 24 24" class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg></div>
+      <h3 class="mt-auto pt-16 font-display text-3xl font-extrabold leading-none tracking-tight md:text-4xl">UI/UX<br>Design</h3>
+      <p class="mt-4 text-sm text-zinc-400">From wireframes to polished Figma prototypes. Intuitive, visually compelling interfaces that convert visitors into users.</p>
+      <ul class="ck mt-5 grid gap-2 text-sm"><li>Wireframes &amp; user flows</li><li>Interactive prototypes</li><li>Design systems</li></ul>
+      <div class="mt-6 flex flex-wrap gap-2"><span class="chip">Figma</span><span class="chip">Prototypes</span><span class="chip">Systems</span></div>
+    </article>
+    <!-- 02 -->
+    <article class="svc">
+      <span class="bn">02</span>
+      <div class="ic"><svg viewBox="0 0 24 24" class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg></div>
+      <h3 class="mt-auto pt-16 font-display text-3xl font-extrabold leading-none tracking-tight md:text-4xl">Frontend<br>Development</h3>
+      <p class="mt-4 text-sm text-zinc-400">Production-grade code. Pixel-perfect, fully responsive, SEO-friendly and blazing fast — no bloat.</p>
+      <ul class="ck mt-5 grid gap-2 text-sm"><li>Pixel-perfect &amp; responsive</li><li>SEO-friendly, fast loading</li><li>Smooth animations</li></ul>
+      <div class="mt-6 flex flex-wrap gap-2"><span class="chip">HTML/CSS/JS</span><span class="chip">React</span><span class="chip">Tailwind</span></div>
+    </article>
+    <!-- 03 -->
+    <article class="svc">
+      <span class="bn">03</span>
+      <div class="ic"><svg viewBox="0 0 24 24" class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
+      <h3 class="mt-auto pt-16 font-display text-3xl font-extrabold leading-none tracking-tight md:text-4xl">Landing Pages<br>&amp; Stores</h3>
+      <p class="mt-4 text-sm text-zinc-400">High-converting pages and online stores that communicate value from the first scroll.</p>
+      <ul class="ck mt-5 grid gap-2 text-sm"><li>Conversion-focused layouts</li><li>Shopify &amp; WordPress stores</li><li>Backend with Node.js</li></ul>
+      <div class="mt-6 flex flex-wrap gap-2"><span class="chip">WordPress</span><span class="chip hot">Shopify</span><span class="chip">Node.js</span></div>
+    </article>
   </div>
 </section>
 
-<!-- ABOUT -->
-<section id="about" class="mx-auto max-w-6xl px-6 pb-28">
-  <div class="grid gap-5 lg:grid-cols-5">
-    <!-- Left: big photo -->
-    <div class="rv relative overflow-hidden rounded-3xl border border-white/10 bg-zinc-900/50 lg:col-span-2">
-      <img src="images/ak.png" alt="Ashish Thakur" class="h-full min-h-[380px] w-full object-cover" onerror="this.remove()">
-      <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-6">
-        <p class="font-display text-xl font-semibold">Ashish Thakur</p>
-        <p class="text-sm text-zinc-300">UI/UX Designer &amp; Frontend Developer</p>
-      </div>
-    </div>
+<!-- SECOND MARQUEE (outline, opposite direction) -->
+<div class="overflow-hidden whitespace-nowrap pb-24">
+  <div id="mq2" class="out2 inline-flex gap-10 pr-10 font-display text-6xl font-extrabold uppercase tracking-tighter md:text-8xl"></div>
+</div>
 
-    <!-- Right: text + stats -->
-    <div class="rv spot flex flex-col justify-between rounded-3xl border border-white/10 bg-zinc-900/50 p-8 md:p-12 lg:col-span-3">
+<!-- ABOUT -->
+<section id="about" class="mx-auto max-w-7xl px-6 pb-28">
+  <div class="grid items-stretch gap-6 lg:grid-cols-12">
+    <div class="rvimg relative min-h-[420px] overflow-hidden rounded-[2rem] border border-white/15 bg-zinc-900 lg:col-span-5">
+      <div class="absolute inset-0 grid place-items-center font-display text-[9rem] font-extrabold text-white/5">AT</div>
+      <img src="images/ak.png" alt="Ashish Thakur" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()">
+      <div class="absolute bottom-5 left-5 rounded-full bg-brand px-4 py-2 text-xs font-bold uppercase tracking-widest">Kullu · India</div>
+    </div>
+    <div class="rv spot flex flex-col justify-between rounded-[2rem] border border-white/15 bg-white/[.03] p-8 md:p-12 lg:col-span-7">
       <div>
-        <p class="text-sm font-medium text-indigo-400">About</p>
-        <p id="big" class="font-display text-2xl md:text-4xl font-medium leading-snug tracking-tight mt-4">I’m Ashish, a freelance web designer and frontend developer rooted in Kullu. I believe great interfaces are invisible — they get out of the way. My work is fast, accessible and built to last.</p>
+        <p class="text-xs font-semibold uppercase tracking-[.3em] text-brand">( About )</p>
+        <p id="big" class="mt-6 font-display text-2xl font-bold leading-tight tracking-tight md:text-4xl">I’m Ashish, a freelance web designer and frontend developer rooted in Kullu. I believe great interfaces are invisible — they get out of the way. My work is fast, accessible and built to last.</p>
       </div>
-      <div class="mt-10 grid grid-cols-3 gap-4 border-t border-white/10 pt-8">
-        <div><b class="font-display text-4xl md:text-5xl bg-gradient-to-r from-indigo-300 to-cyan-300 bg-clip-text text-transparent" data-n="7" data-s="+">0</b><p class="mt-1 text-xs md:text-sm text-zinc-500">Live projects</p></div>
-        <div><b class="font-display text-4xl md:text-5xl bg-gradient-to-r from-indigo-300 to-cyan-300 bg-clip-text text-transparent" data-n="7" data-s="">0</b><p class="mt-1 text-xs md:text-sm text-zinc-500">Technologies</p></div>
-        <div><b class="font-display text-4xl md:text-5xl bg-gradient-to-r from-indigo-300 to-cyan-300 bg-clip-text text-transparent" data-n="100" data-s="%">0</b><p class="mt-1 text-xs md:text-sm text-zinc-500">Responsive</p></div>
+      <div class="mt-10 grid grid-cols-3 gap-4 border-t border-white/15 pt-8">
+        <div><b class="font-display text-5xl font-extrabold text-brand md:text-6xl" data-n="7" data-s="+">0</b><p class="mt-1 text-xs uppercase tracking-widest text-zinc-500">Live projects</p></div>
+        <div><b class="font-display text-5xl font-extrabold md:text-6xl" data-n="7" data-s="">0</b><p class="mt-1 text-xs uppercase tracking-widest text-zinc-500">Technologies</p></div>
+        <div><b class="font-display text-5xl font-extrabold md:text-6xl" data-n="100" data-s="%">0</b><p class="mt-1 text-xs uppercase tracking-widest text-zinc-500">Responsive</p></div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- PROJECTS -->
-<section id="projects" class="mx-auto max-w-6xl px-6 pb-28">
-  <p class="rv text-sm font-medium text-indigo-400">Selected work</p>
-  <h2 class="rv font-display font-bold tracking-tight text-4xl md:text-6xl mt-3 mb-10">Projects that <span class="text-zinc-500">speak for themselves.</span></h2>
+<section id="projects" class="mx-auto max-w-7xl px-6 pb-28">
+  <p class="rv text-xs font-semibold uppercase tracking-[.3em] text-brand">( Selected work )</p>
+  <h2 class="rv mb-10 mt-4 font-display font-extrabold leading-[.95] tracking-tighter" style="font-size:clamp(44px,7vw,104px)">Projects that<br><span class="text-zinc-600">speak for themselves.</span></h2>
   <div id="fl" class="mb-10 flex flex-wrap gap-3"></div>
   <div id="pl" class="grid gap-6 md:grid-cols-2"></div>
 </section>
 
 <!-- CONTACT -->
-<section id="contact" class="mx-auto max-w-6xl px-6 pb-24">
-  <div class="rv relative overflow-hidden rounded-[2rem] border border-white/10 bg-zinc-900/60 p-8 md:p-14">
-    <div class="absolute -top-32 -right-32 h-80 w-80 rounded-full bg-indigo-600/30 blur-[100px]"></div>
-    <div class="relative grid gap-12 md:grid-cols-2">
-      <div>
-        <p class="text-sm font-medium text-indigo-400">Contact</p>
-        <h2 class="font-display font-bold tracking-tight text-4xl md:text-6xl mt-3">Let’s create <span class="bg-gradient-to-r from-indigo-300 to-cyan-300 bg-clip-text text-transparent">together.</span></h2>
-        <a href="mailto:at0748307@gmail.com" class="mt-8 inline-block font-display text-xl md:text-2xl text-white border-b border-indigo-400 pb-1 hover:text-indigo-300 transition">at0748307@gmail.com</a>
-        <div class="mt-6 flex gap-3">
-          <a href="https://www.instagram.com/ashishthakur163/" target="_blank" rel="noopener noreferrer" class="btn sm">Instagram ↗</a>
-          <a href="https://www.facebook.com/mee.ashish.3" target="_blank" rel="noopener noreferrer" class="btn sm">Facebook ↗</a>
+<section id="contact" class="rounded-t-[2.5rem] bg-brand text-white">
+  <div class="mx-auto max-w-7xl px-6 py-24">
+    <p class="rv text-xs font-semibold uppercase tracking-[.3em] text-white/80">( Contact )</p>
+    <h2 class="rv mt-4 font-display font-extrabold uppercase leading-[.88] tracking-tighter" style="font-size:clamp(56px,11vw,170px)">Let’s create<br><span class="text-ink">together.</span></h2>
+    <div class="mt-14 grid gap-14 md:grid-cols-2">
+      <div class="rv">
+        <a href="mailto:at0748307@gmail.com" class="inline-flex items-center gap-3 border-b-2 border-white pb-1 font-display text-2xl font-bold md:text-4xl">
+          <svg viewBox="0 0 24 24" class="h-7 w-7 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>at0748307@gmail.com
+        </a>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="https://www.instagram.com/ashishthakur163/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="btn k mag">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>Instagram
+          </a>
+          <a href="https://www.facebook.com/mee.ashish.3" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="btn k mag">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>Facebook
+          </a>
         </div>
       </div>
-      <form action="https://api.web3forms.com/submit" method="POST" class="grid gap-5">
+      <form action="https://api.web3forms.com/submit" method="POST" class="rv grid gap-6">
         <input type="hidden" name="access_key" value="26ad1dca-01cd-4e5f-9cbb-be5a9339563a">
-        <div class="grid gap-5 sm:grid-cols-2"><label class="lb">Name<input class="inp" name="name" required></label><label class="lb">Email<input class="inp" type="email" name="email" required></label></div>
+        <div class="grid gap-6 sm:grid-cols-2"><label class="lb">Name<input class="inp" name="name" required></label><label class="lb">Email<input class="inp" type="email" name="email" required></label></div>
         <label class="lb">Subject<input class="inp" name="subject" required></label>
         <label class="lb">Message<textarea class="inp resize-none" name="message" rows="3" required></textarea></label>
-        <div><button class="btn f mag" type="submit">Send message →</button></div>
+        <div><button class="btn mag" type="submit" style="--c:#0a0a0a;--h:#fff;background:#0a0a0a;color:#fff">Send message →</button></div>
       </form>
     </div>
   </div>
+  <footer class="border-t border-white/25 py-6 text-sm text-white/80"><div class="mx-auto flex max-w-7xl flex-wrap justify-between gap-3 px-6"><span>© 2026 Ashish Thakur</span><span>Designed &amp; developed by Ashish Thakur</span></div></footer>
 </section>
 </main>
-
-<footer class="border-t border-white/10 py-8 text-sm text-zinc-500">
-  <div class="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 px-6"><span>© 2026 Ashish Thakur</span><span>Designed &amp; developed by Ashish Thakur</span></div>
-</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
