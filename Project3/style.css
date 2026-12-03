@@ -137,3 +137,84 @@ button.burger{position:relative;width:46px;height:46px;border-radius:12px;border
 
 #pg{transform:scaleX(0);transform-origin:left}
 @media(hover:none){#cur{display:none}}
+  .fab-wrap{
+    position:fixed;
+    right:calc(18px + env(safe-area-inset-right,0px));
+    bottom:calc(18px + env(safe-area-inset-bottom,0px));
+    z-index:90;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    transition:opacity .3s, visibility .3s;
+  }
+  .fab{
+    position:relative;
+    display:grid;
+    place-items:center;
+    width:56px;
+    height:56px;
+    border-radius:50%;
+    color:#fff;
+    box-shadow:0 10px 30px rgba(0,0,0,.45);
+    transition:transform .3s, background-color .3s, color .3s;
+  }
+  .fab svg{width:25px;height:25px;position:relative;z-index:1}
+
+  /* Call: red */
+  .fab-call{background:#e11d2e;border:2px solid rgba(255,255,255,.85)}
+  /* WhatsApp: black + red */
+  .fab-wa{background:#0a0a0a;border:2px solid #e11d2e}
+
+  .fab:hover,.fab:focus-visible{transform:translateY(-4px) scale(1.06);background:#fff;color:#e11d2e}
+
+  /* Pulse ring */
+  .fab-call::before{
+    content:"";
+    position:absolute;
+    inset:-2px;
+    border-radius:50%;
+    border:2px solid #e11d2e;
+    animation:fabPulse 1.8s ease-out infinite;
+    pointer-events:none;
+  }
+  @keyframes fabPulse{
+    from{transform:scale(1);opacity:.9}
+    to{transform:scale(1.65);opacity:0}
+  }
+
+  /* Hover label */
+  .fab-tip{
+    position:absolute;
+    right:calc(100% + 12px);
+    top:50%;
+    transform:translate(8px,-50%);
+    white-space:nowrap;
+    background:#0a0a0a;
+    color:#fff;
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:999px;
+    padding:8px 14px;
+    font-size:12px;
+    font-weight:600;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .3s, transform .3s;
+  }
+  .fab:hover .fab-tip,.fab:focus-visible .fab-tip{opacity:1;transform:translate(0,-50%)}
+
+  /* Mobile menu khulne par buttons hide */
+  body:has(#mb[aria-expanded="true"]) .fab-wrap{opacity:0;visibility:hidden}
+
+  @media (max-width:767px){
+    .fab-wrap{right:14px;gap:12px}
+    .fab{width:50px;height:50px}
+    .fab svg{width:22px;height:22px}
+    .fab-tip{display:none}
+    #contact footer{padding-bottom:140px} /* footer text na chhupe */
+  }
+  @media (min-width:768px){
+    #contact footer{padding-right:80px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .fab-call::before{animation:none;opacity:0}
+  }
